@@ -1,0 +1,160 @@
+﻿<Window
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:tools"
+        xmlns:wf="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
+        xmlns:models="clr-namespace:tools.Models"
+        xmlns:viewmodel="clr-namespace:tools.ViewModel" xmlns:Forms="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms" x:Class="tools.MainWindow"
+        d:DataContext="{d:DesignInstance Type={x:Type viewmodel:MainViewModel}}"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="640" Width="800">
+    <Grid>
+        <Grid.Resources>
+            <Style TargetType="{x:Type Border}">
+                <Setter Property="Grid.Column" Value="0"/>
+                <Setter Property="Grid.Row" Value="1"/>
+                <Setter Property="BorderBrush" Value="Black"/>
+                <Setter Property="BorderThickness" Value="1"/>
+            </Style>
+            <Style TargetType="{x:Type ListView}">
+                <Setter Property="Background" Value="LightGray"/>
+                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            </Style>
+            <Style TargetType="{x:Type TextBlock}">
+                <Setter Property="TextWrapping" Value="Wrap"/>
+            </Style>
+        </Grid.Resources>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Menu Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2">
+            <MenuItem Header="重启菜单">
+                <MenuItem Header="ADB重启到">
+                    <MenuItem Header="系统" Command="{Binding ADBRebootCommand}"/>
+                    <MenuItem Header="Bootloader" Command="{Binding ADBRebootCommand}" CommandParameter="bootloader"/>
+                    <!-- <MenuItem Header="Recovery" Command="{Binding ADBRebootCommand}" CommandParameter="recovery"/> -->
+                    <MenuItem Header="Fastboot" Command="{Binding ADBRebootCommand}" CommandParameter="fastboot"/>
+                    <MenuItem Header="EDL" Command="{Binding ADBRebootCommand}" CommandParameter="edl"/>
+                </MenuItem>
+                <MenuItem Header="Fastboot重启到">
+                    <MenuItem Header="系统" Command="{Binding FastbootRebootCommand}"/>
+                    <MenuItem Header="Bootloader" Command="{Binding FastbootRebootCommand}" CommandParameter="bootloader"/>
+                    <MenuItem Header="Fastboot" Command="{Binding FastbootRebootCommand}" CommandParameter="fastboot"/>
+                    <MenuItem Header="EDL" Command="{Binding FastbootRebootCommand}" CommandParameter="fastboot"/>
+                </MenuItem>
+                <MenuItem Header="打开CMD命令提示符" Command="{Binding StartTerminalCommand}" CommandParameter="cmd.exe"/>
+                <!-- <MenuItem Header="打开Powershell终端" Command="{Binding StartTerminalCommand}" CommandParameter="powershell.exe"/> -->
+                <MenuItem Header="解锁BL" Command="{Binding FastbootFlashingCommand}" CommandParameter="unlock"/>
+            </MenuItem>
+            <MenuItem Header="工具菜单">
+                <MenuItem Header="打开工具所在文件夹">
+                    <MenuItem Header="下载器" Command="{Binding OpenDirectoryCommand}" CommandParameter="下载器"/>
+                    <MenuItem Header="面具文件夹" Command="{Binding OpenDirectoryCommand}" CommandParameter="Magisk"/>
+                    <MenuItem Header="模块文件夹" Command="{Binding OpenDirectoryCommand}" CommandParameter="模块"/>
+                    <MenuItem Header="qn" Command="{Binding OpenDirectoryCommand}" CommandParameter="QNtool1.14"/>
+                    <MenuItem Header="小米解锁" Command="{Binding OpenDirectoryCommand}" CommandParameter="miflash_unlock"/>
+                    <MenuItem Header="解包" Command="{Binding OpenDirectoryCommand}" CommandParameter="解包payload|img"/>
+                </MenuItem>
+                <MenuItem Header="安装面具">
+                    <MenuItem Header="官方28" Command="{Binding InstallAPKCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EWb-CWDkQXZEs1R9IS5MTywBfzRewLYqQ97XI-beG4n3Og|Tool/Magisk|Magisk-28.apk"/>
+                    <MenuItem Header="官方25.2" Command="{Binding InstallAPKCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EbRMNV2bVedNqxL6Se0h5PMBAPnubp3bZYqbLvAOFIqK9A|Tool/Magisk|Magisk-25.2.apk"/>
+                    <MenuItem Header="阿尔法28" Command="{Binding InstallAPKCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EROXOxCvGMhAg1NCAHUmTSwBf879nHD7hkMadKUIFCoQCw|Tool/Magisk|Magisk-Alpha-28.apk"/>
+                    <MenuItem Header="德尔塔27" Command="{Binding InstallAPKCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EQMGs6fmbpZBjUoQPfex6I0BYhSLNKyhUZ8eZPUO1q3YGg|Tool/Magisk|Magisk-Delta-27.apk"/>
+                    <MenuItem Header="德尔塔25.2" Command="{Binding InstallAPKCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=Eb2EOuPIe7FJs0eIDzvyOeoBw0WcDX5QZTOyBl1DDgRShg|Tool/Magisk|Magisk-Delta-25.2.apk"/>
+                    <MenuItem Header="KSU" Command="{Binding InstallAPKCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=ETrpT9jfvrxLoMYJRW7gO-kBFfuB1q6C6o45TSDNFn7n1Q|Tool/Magisk|ksu.apk"/>
+                    <MenuItem Header="LSP" Command="{Binding InstallAPKCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EXzrVlgwrehHv3s_kP0HkcABHPXBbpRCAzjaMOlgDu6ehg|Tool/Magisk|lsp.apk"/>
+                    <MenuItem Header="Apatch" Command="{Binding InstallAPKCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EZ-o6dwCDGNPlbPali4d6W0BmaQxEWFv-bz6FcK7l0xDPA|Tool/Magisk|Apatch.apk"/>
+                </MenuItem>
+                <MenuItem Header="模块推送">
+                    <MenuItem Header="LSP" Command="{Binding PushFileCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=ERAacPuYkK5PolP-uNZ-rusB8j0OeI3T66AK8-sXdxqKyQ|Tool\模块|lsp.zip"/>
+                    <MenuItem Header="Shamiko" Command="{Binding PushFileCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EZuUbWcvyhRDgw9yOMqgqKAB2_jW4SEge8yENfUVw3hogw|Tool\模块|Shamiko.zip"/>
+                    <MenuItem Header="Tricky" Command="{Binding PushFileCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=ET_PzoY3JhdOue90FOpxSr8BayQWx94oNQhjH-Plr8wBFQ|Tool\模块|Tricky.zip"/>
+                    <MenuItem Header="激活Zygisk" Command="{Binding PushFileCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EXoGt82GqE5AlrHVPj-ntfwBPQP8z5ng_-9B02HKrZ8FxQ|Tool\模块|激活Zygisk.zip"/>
+                    <MenuItem Header="秘钥" Command="{Binding PushFileCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EW_hAwUHjdNIlJawPjk3LV4B_Ad4F8h2y0xPk7IB4i1wdA|Tool\模块|秘钥.zip"/>
+                    <MenuItem Header="备用秘钥" Command="{Binding PushFileCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EcM6bj0Gka5FqNojZuMsrXcBs1NvmrrnI5U4IV0fgPKtQQ|Tool\模块|备用秘钥.zip"/>
+                    <MenuItem Header="还原配置" Command="{Binding PushFileCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EdNJVKgYQZFMnAGjVYlk-fwBxYXP3-7i5_JxXy432odX8w|Tool\模块|还原配置.json"/>
+                    <MenuItem Header="Safetynet" Command="{Binding PushFileCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EW6z_H7B4DdMq7h2jb01ZiIBGQni8WF6q0i55W3D7qVibg|Tool\模块|safetynet.zip"/>
+                </MenuItem>
+                <MenuItem Header="安装APK">
+                    <MenuItem Header="牛头" Command="{Binding InstallAPKCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EQqq5DgSsxNAptLn6vHWOyYBhuMFhryYWn5PICXNMtjxDw|Tool\APK|牛头.apk"/>
+                    <MenuItem Header="隐藏列表" Command="{Binding InstallAPKCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=ET1_lSFBQEhBqit4zZESbhQBwxCZExxBLI7jmKoveYzm4Q|Tool\APK|隐藏列表.apk"/>
+                    <MenuItem Header="momo" Command="{Binding InstallAPKCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EWHRdMtJJKRKvUatiCOu7H4BXLKTONGg82YgHkFPF4wMhw|Tool\APK|momo.apk"/>
+                    <MenuItem Header="app放大镜" Command="{Binding InstallAPKCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EWhGFMmuq91BiGM8h1QKJpgBN87U0kUKR8tjOMEY4KvLMA|Tool\APK|app放大镜.apk"/>
+                    <MenuItem Header="MT文件管理器" Command="{Binding InstallAPKCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=ET99XcbXyVpCtCXZ47SaelEBH935ZjRghH5S7UYRtRrN8Q|Tool\APK|MT文件管理器.apk"/>
+                </MenuItem>
+
+                <MenuItem Header="下载器" Command="{Binding DownloadToolCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EY8-LUDWcw1BhdS6VOXaurEB5k-a-lDzb6lRmOpj7fB7bw|Tool\下载器|下载器.exe|false|Tool\下载器\下载器.exe"/>
+                <MenuItem Header="小米解锁" Command="{Binding DownloadToolCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=ESmmea4vRb5JlaFrm87X6xIBQwqFrOHKaLpTzprn6zXpPQ|Tool\miflash_unlock|miflash_unlock.zip|true|Tool\miflash_unlock\miflash_unlock.exe"/>
+                <MenuItem Header="解包" Command="{Binding DownloadToolCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EXh9Wbe_UJRNl7cmNGO7m3IBsbyAkL74cBaHBNmFk2-0Tw|Tool\解包payload|payload.zip|true|Tool\解包payload\解包payload.bat"/>
+                <MenuItem Header="qn" Command="{Binding DownloadToolCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=ESjPHVtXd1VBuIxNcj2A0wAB8jQXoVJc6nG9bhZc9IowIQ|Tool\QNtool1.14|QNtool1.14.exe|false|Tool\QNtool1.14\QNtool1.14.exe"/>
+            </MenuItem>
+            <MenuItem Header="驱动">
+                <MenuItem Header="ADB驱动" Command="{Binding InstallDriveCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EcapLDUX4fRGtSpWRyIwJ6MBbVmEWYS8T0Fvt-kGppaedw|Tool/驱动|adb驱动.exe"/>
+                <MenuItem Header="9008驱动" Command="{Binding InstallDriveCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EXRLGZuiMP5HgKaa3VBLGLwBTbCq9M2LABdti8L5fOcKRA|Tool/驱动|9008.exe"/>
+                <MenuItem Header="MTK驱动" Command="{Binding InstallDriveCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EcZGapWsFedNrS72lUVYEEQBnaV9HGSCcI5Tjsjlx3DMXw|Tool/驱动|MTK.exe"/>
+                <MenuItem Header="Libusb" Command="{Binding InstallDriveCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EbQHNVCgG1NDorbbUfLRYXABfd5aHUUbMjeLEqekowontg|Tool/驱动|Libusb.exe"/>
+                <MenuItem Header="Usbdk" Command="{Binding InstallDriveCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=EdEDR7hH1HJLo5rSKzXCi_wBi31T3jT5WWOQy75yKQOI_w|Tool/驱动|UsbDk_1.0.22_x64.msi"/>
+                <MenuItem Header="备用" Command="{Binding InstallDriveCommand}" CommandParameter="https://aa3-my.sharepoint.cn/personal/xiaozhi_aa3_partner_onmschina_cn/_layouts/52/download.aspx?share=ERDResQGwz5Ili7WdJOVFJoBXF1cPotXFUnw7N52ZAuFyw|Tool/驱动|备用.exe"/>
+            </MenuItem>
+            <MenuItem Header="刷入菜单">
+                <MenuItem Header="刷入boot" Command="{Binding FastbootFlashCommand}" CommandParameter="boot|false"/>
+                <MenuItem Header="刷入boot并重启" Command="{Binding FastbootFlashCommand}" CommandParameter="boot|true"/>
+                <MenuItem Header="刷入init boot" Command="{Binding FastbootFlashCommand}" CommandParameter="init_boot|false"/>
+                <MenuItem Header="刷入init boot并重启" Command="{Binding FastbootFlashCommand}" CommandParameter="init_boot|true"/>
+            </MenuItem>
+        </Menu>
+
+        <Border Background="LightGray">
+            <WrapPanel x:Name="buttonMenu" Orientation="Horizontal">
+                <WrapPanel.Resources>
+                    <Style TargetType="{x:Type Button}">
+                        <Setter Property="Height" Value="20"/>
+                        <Setter Property="HorizontalAlignment" Value="Left"/>
+                        <Setter Property="VerticalAlignment" Value="Top"/>
+                        <Setter Property="Margin" Value="5,5,5,5"/>
+                    </Style>
+                </WrapPanel.Resources>
+                <Button Content="清除日志" Command="{Binding ClearnLogCommand}"/>
+                <Button x:Name="sdpButton" Content="投屏脱离程序" Command="{Binding SetScreenWindowCommand}" CommandParameter="false"/>
+                <Button Content="结束ADB进程" Command="{Binding StopAdbCommand}"/>
+                <Button Content="打开设备管理器" Command="{Binding OpenDevmgmtCommand}"/>
+            </WrapPanel>
+        </Border>
+
+        <Border Grid.Row="2">
+            <ListView x:Name="DriverInfo" KeyDown="ListView_DriverInfo_KeyDown">
+                <TextBlock Text="设备信息:"/>
+                <TextBlock Text="{Binding Status}"/>
+                <TextBlock Text="{Binding MarketName}"/>
+                <TextBlock Text="{Binding ProductModel}"/>
+                <TextBlock Text="{Binding Designator}"/>
+                <TextBlock Text="{Binding AndroidVersion}"/>
+                <TextBlock Text="{Binding SystemVersion}"/>
+                <TextBlock Text="{Binding KernelVersion}"/>
+                <TextBlock Text="{Binding ReleaseDate}"/>
+                <TextBlock Text="{Binding Slot}"/>
+                <TextBlock Text="{Binding BlStatus}"/>
+            </ListView>
+        </Border>
+
+        <Border Grid.Row="3">
+            <ListView x:Name="LogInfo" ItemsSource="{Binding LogInfoItems}" KeyDown="ListView_LogInfo_KeyDown"/>
+        </Border>
+        
+        <WindowsFormsHost x:Name="scrcpyPanel" Grid.Column="1" Grid.Row="1" Grid.RowSpan="3">
+            <wf:Panel/>
+        </WindowsFormsHost>
+
+    </Grid>
+</Window>
